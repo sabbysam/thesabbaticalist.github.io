@@ -3,7 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Sabbaticalist</title>
+  <title>The Sabbaticalist | Plan a career break with real numbers</title>
+  <meta name="description" content="How long can you actually afford to take off? Runway math, health insurance, taxes and the return to work for people planning a sabbatical or career break." />
+  <link rel="canonical" href="https://www.thesabbaticalist.com/" />
+  <meta name="theme-color" content="#f4efe7" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Sabbaticalist" />
+  <meta property="og:url" content="https://www.thesabbaticalist.com/" />
+  <meta property="og:title" content="How long can you actually afford to take off?" />
+  <meta property="og:description" content="Runway math, health insurance, taxes and the return to work, sorted before you give notice." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&h=630&q=80" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e0a35c'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='900' text-anchor='middle' fill='%232f2a24'%3ETS%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -263,32 +274,6 @@
       position: relative;
       z-index: 1;
       max-width: 620px;
-    }
-
-    .toggle-row {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin: 0.6rem 0 1rem;
-    }
-
-    .pill-toggle {
-      border: 1px solid rgba(47, 42, 36, 0.15);
-      background: rgba(47, 42, 36, 0.04);
-      color: var(--text);
-      padding: 0.55rem 0.95rem;
-      border-radius: 999px;
-      font-weight: 700;
-      letter-spacing: -0.1px;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .pill-toggle[aria-pressed="true"] {
-      background: rgba(224, 163, 92, 0.2);
-      border-color: rgba(224, 163, 92, 0.45);
-      color: #5a3b1f;
-      transform: translateY(-1px);
     }
 
     .runway-preview {
@@ -609,15 +594,86 @@
     }
 
     @media (max-width: 720px) {
+      header {
+        position: relative;
+      }
       nav {
-        gap: 1rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+        padding: 0.65rem 1rem;
       }
       .nav-links {
+        width: 100%;
+        flex-wrap: nowrap;
         justify-content: flex-start;
+        gap: 0.25rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+      .nav-links a {
+        padding: 0.35rem 0.7rem;
+        white-space: nowrap;
       }
       .section-progress {
         display: none;
       }
+      .founder {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    section[id] {
+      scroll-margin-top: 90px;
+    }
+
+    .founder {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .founder img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(47, 42, 36, 0.15);
+    }
+
+    .offer-card {
+      max-width: 720px;
+    }
+
+    .offer-card ul {
+      margin: 0.5rem 0 1.25rem;
+      padding-left: 1.2rem;
+      color: var(--muted);
+    }
+
+    .price-line {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0 0 1rem;
+    }
+
+    .signup-frame {
+      width: 100%;
+      max-width: 480px;
+      height: 160px;
+      border: 1px solid rgba(47, 42, 36, 0.12);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .fine-print {
+      font-size: 0.85rem;
+      color: var(--muted);
     }
 
     @keyframes hero-drift {
@@ -637,12 +693,12 @@
     <nav aria-label="Primary">
       <div class="logo"><span>TS</span> The Sabbaticalist</div>
       <div class="nav-links">
+        <a href="#calculators">Runway</a>
         <a href="#toolkit">Toolkit</a>
-        <a href="#calculators">Calculators</a>
+        <a href="#plan">Sample plan</a>
         <a href="#calendar">Seasons</a>
-        <a href="#gear">Gear</a>
-        <a href="#plan">Plan</a>
-        <a href="#contact">Contact</a>
+        <a href="#about">About</a>
+        <a href="#review">Runway Review</a>
       </div>
     </nav>
   </header>
@@ -656,16 +712,11 @@
     <section class="hero">
       <div class="hero-content">
         <div class="badge">Take time off, on purpose</div>
-        <h1 class="scale-shift">Sabbaticals for people who refuse to burn out.</h1>
-        <p id="hero-subheadline">Design a career break with clarity, numbers that add up, and places that light you up. No fluff—just tools, templates, and coaching to make your year off actually happen.</p>
-        <div class="toggle-row" aria-label="Values toggles">
-          <button class="pill-toggle tone-toggle" type="button" data-mode="adventure" aria-pressed="false">Adventure</button>
-          <button class="pill-toggle tone-toggle" type="button" data-mode="comfort" aria-pressed="true">Comfort</button>
-          <button class="pill-toggle tone-toggle" type="button" data-mode="clarity" aria-pressed="false">Clarity</button>
-        </div>
+        <h1 class="scale-shift">How long can you actually afford to take off?</h1>
+        <p id="hero-subheadline">Runway math, health insurance, taxes and the return to work: the parts that sink career breaks, sorted before you give notice. Built by someone on his own sabbatical right now.</p>
         <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-          <a class="primary-btn" href="https://substack.com/@sbwinston" target="_blank" rel="noopener">Join the newsletter</a>
-          <a class="ghost-btn" href="#toolkit">Browse the toolkit</a>
+          <a class="primary-btn" href="#calculators">Run your numbers</a>
+          <a class="ghost-btn" href="checklist.html">Get the free checklist</a>
         </div>
         <div class="runway-preview" aria-live="polite">
           <label for="preview-savings">If you had $<span id="preview-inline-savings">50,000</span> saved…</label>
@@ -673,31 +724,36 @@
             <input type="range" id="preview-savings" min="5000" max="100000" step="500" value="50000" />
             <input type="number" id="preview-savings-number" min="0" step="500" value="50000" inputmode="decimal" aria-label="Edit savings amount" />
           </div>
-          <p class="runway-result">That’s <strong id="preview-months">~11</strong> months of travel at a $4,500/mo pace.</p>
-          <a href="#calculators">See full calculator →</a>
+          <p class="runway-result">That’s <strong id="preview-months">~20</strong> months at <span id="preview-pace">$2,500</span>/mo: a global-mix, comfortable travel pace plus $300 of costs at home. Health insurance not included.</p>
+          <a href="#calculators">Add your real numbers →</a>
         </div>
       </div>
     </section>
 
     <section class="section reveal" id="toolkit">
       <h2 class="scale-shift">🛠️ The Sabbatical Toolkit</h2>
-      <p>Everything I wish I had before my first break: checklists, budgeting frameworks, and ready-to-use planning templates.</p>
+      <p>The three things worth having before you give notice: a checklist in the right order, a runway number you trust, and a sample plan to react to.</p>
       <div class="cards">
         <article class="card reveal">
-          <h3>Planning Checklist</h3>
-          <p class="subtle">Visa research, notice periods, health, housing, insurance, and the exact sequencing to keep you sane.</p>
-          <a class="primary-btn" href="https://drive.google.com" target="_blank" rel="noopener">Download checklist</a>
+          <h3>Planning checklist</h3>
+          <p class="subtle">Health insurance, equity and retirement accounts, housing, visas, money logistics and re-entry, sequenced from six months out to your first week back.</p>
+          <a class="primary-btn" href="checklist.html">Open the checklist</a>
         </article>
         <article class="card reveal">
-          <h3>Budget Template</h3>
-          <p class="subtle">Built for year-long travel with real numbers and contingency buffers.</p>
-          <a class="ghost-btn" href="#calculators">Estimate costs</a>
+          <h3>Runway calculator</h3>
+          <p class="subtle">Savings, travel style, region, health insurance and the costs you keep paying at home, turned into months of runway.</p>
+          <a class="ghost-btn" href="#calculators">Run your numbers</a>
         </article>
         <article class="card reveal">
-          <h3>Community</h3>
-          <p class="subtle">Monthly live Q&A sessions with people planning their own breaks.</p>
-          <a class="ghost-btn" href="mailto:sbwinston@gmail.com">Say hi</a>
+          <h3>Sample 12-month plan</h3>
+          <p class="subtle">A month-by-month route with rough living costs, flight legs and a re-entry month at the end. Open it in Google Sheets or Excel and make it yours.</p>
+          <a class="ghost-btn" href="sample-sabbatical-plan.csv" download>Download the CSV</a>
         </article>
+      </div>
+      <div class="card reveal" style="margin-top:1.5rem;">
+        <h3>Get new tools and checklists by email</h3>
+        <p class="subtle">One short email when something new is ready. No spam, unsubscribe anytime.</p>
+        <iframe class="signup-frame" src="https://sbwinston.substack.com/embed" title="Email signup" loading="lazy" scrolling="no"></iframe>
       </div>
     </section>
 
@@ -706,27 +762,9 @@
     </section>
 
     <section class="section tools" id="calculators">
-      <h2 class="scale-shift">💸 Quick calculators</h2>
-      <p>Get a fast read on what your sabbatical might cost and how to travel lighter on the planet.</p>
+      <h2 class="scale-shift">💸 How long your money lasts</h2>
+      <p>A fast, honest read on your runway, plus a starter route. These are rough regional averages: swap in your real numbers wherever you have them.</p>
       <div class="cards">
-        <article class="card reveal">
-          <h3>Sabbatical budget</h3>
-          <form id="budget-form">
-            <label>Flights <input type="number" id="budget-flights" min="0" step="0.01" inputmode="decimal" placeholder="1200" /></label>
-            <label>Accommodation <input type="number" id="budget-accom" min="0" step="0.01" inputmode="decimal" placeholder="8000" /></label>
-            <label>Food & daily spend <input type="number" id="budget-food" min="0" step="0.01" inputmode="decimal" placeholder="5000" /></label>
-            <button type="submit" class="primary-btn">Calculate</button>
-          </form>
-          <p id="budget-result" class="subtle" aria-live="polite"></p>
-        </article>
-        <article class="card reveal">
-          <h3>Carbon estimate</h3>
-          <form id="carbon-form">
-            <label>Roundtrip miles <input type="number" id="carbon-miles" min="0" step="1" inputmode="numeric" placeholder="9000" /></label>
-            <button type="submit" class="primary-btn">Estimate CO₂</button>
-          </form>
-          <p id="carbon-result" class="subtle" aria-live="polite"></p>
-        </article>
         <article class="card reveal">
           <h3>Cost &amp; Runway calculator</h3>
           <form id="runway-form">
@@ -747,7 +785,10 @@
                 <option value="europe">Europe</option>
               </select>
             </label>
-            <label>Extra monthly home costs <input type="number" id="runway-home" min="0" step="50" inputmode="decimal" value="300" /></label>
+            <label>Health insurance per month <input type="number" id="runway-health" min="0" step="25" inputmode="decimal" placeholder="0" /></label>
+            <p class="fine-print">COBRA, a marketplace plan or travel medical cover. Use your actual quote.</p>
+            <label>Costs you keep paying at home <input type="number" id="runway-home" min="0" step="50" inputmode="decimal" value="300" /></label>
+            <p class="fine-print">Storage, phone, subscriptions, a mortgage or rent you can't cover with a tenant.</p>
             <button type="submit" class="primary-btn">Estimate runway</button>
           </form>
           <p id="runway-result" class="subtle" aria-live="polite"></p>
@@ -828,9 +869,9 @@
     </section>
 
     <section class="section reveal" id="plan">
-      <h2 class="scale-shift">📊 Explore a real sabbatical plan</h2>
-      <p>Steal the template I use with coaching clients—dates, flights, costs, and a pace that avoids burnout.</p>
-      <a class="primary-btn" href="Final_365-Day_Sabbatical__Max_30_Days_Rule___Flight_Costs_.csv" download>Download the CSV</a>
+      <h2 class="scale-shift">📊 A sample 12-month plan</h2>
+      <p>A month-by-month route that follows the seasons, with rough living costs from the calculator's regional averages, every flight leg, and a month at home at the end to land the next job. Use it as a starting point, not a quote.</p>
+      <a class="primary-btn" href="sample-sabbatical-plan.csv" download>Download the CSV</a>
     </section>
 
     <section class="section reveal" id="calendar">
@@ -852,79 +893,43 @@
       </div>
     </section>
 
-    <section class="section reveal" id="gear">
-      <h2 class="scale-shift">🎒 Travel gear I actually use</h2>
-      <p>Curated essentials built for long-term travel. Swap in your own affiliate links when you’re ready.</p>
-      <div class="cards">
-        <article class="card reveal">
-          <h3>Nomatic Travel Pack</h3>
-          <p class="subtle">One-bag setup with compression cubes.</p>
-          <a class="primary-btn" href="https://www.amazon.com/s?k=Nomatic+Travel+Pack" target="_blank" rel="noopener">View on Amazon</a>
-        </article>
-        <article class="card reveal">
-          <h3>Universal adapter</h3>
-          <p class="subtle">Two USB-C ports plus surge protection.</p>
-          <a class="primary-btn" href="https://www.amazon.com/s?k=universal+travel+adapter+usb+c" target="_blank" rel="noopener">View on Amazon</a>
-        </article>
-        <article class="card reveal">
-          <h3>Noise cancelling headphones</h3>
-          <p class="subtle">To survive overnight buses and open offices.</p>
-          <a class="primary-btn" href="https://www.amazon.com/s?k=noise+cancelling+headphones+travel" target="_blank" rel="noopener">View on Amazon</a>
-        </article>
-        <article class="card reveal">
-          <h3>Kindle Paperwhite</h3>
-          <p class="subtle">4,000 books, zero extra kilos.</p>
-          <a class="primary-btn" href="https://www.amazon.com/s?k=kindle+paperwhite" target="_blank" rel="noopener">View on Amazon</a>
-        </article>
+    <section class="section reveal" id="about">
+      <h2 class="scale-shift">👋 Who's behind this</h2>
+      <div class="founder">
+        <img src="img/sam.jpg" alt="Illustrated portrait of Sam" width="180" height="180" loading="lazy" />
+        <div>
+          <p>Hi, I'm Sam. I spent more than ten years at GitHub, left in 2026, and I'm on my own sabbatical now.</p>
+          <p>I built The Sabbaticalist to answer the questions I had before I left: does the money actually work, what happens to health insurance and unvested equity, and how do you get back in when it's over?</p>
+        </div>
       </div>
-      <p class="subtle" style="margin-top:1rem;">These are placeholder links—replace them with your own once your affiliate program is approved.</p>
     </section>
 
-    <section class="section reveal" id="contact">
-      <h2 class="scale-shift">🧭 Want a sanity check?</h2>
-      <p>Send me your rough plan. I’ll tell you if it’s realistic, where to slow down, and how to keep your savings intact.</p>
-      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
-        <a class="primary-btn" href="mailto:sbwinston@gmail.com">Email sbwinston@gmail.com</a>
-        <span class="pill">24h response for subscribers</span>
+    <section class="section reveal" id="review">
+      <h2 class="scale-shift">🧭 Get a second opinion on your numbers</h2>
+      <div class="card offer-card">
+        <h3>Runway Review</h3>
+        <p class="subtle">Send me your savings, your rough plan and your timeline. Within five business days you get:</p>
+        <ul>
+          <li>A written runway plan built from your real numbers</li>
+          <li>The gaps people forget: health insurance, taxes, equity, costs at home</li>
+          <li>A re-entry buffer so the job search doesn't eat your savings</li>
+          <li>A 45-minute call to go through it together</li>
+        </ul>
+        <p class="price-line">Founding price: $99 for the first five reviews, in exchange for honest feedback.</p>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+          <a class="primary-btn" href="mailto:sbwinston@gmail.com?subject=Runway%20Review&amp;body=Savings%20I%20can%20use%3A%0AHow%20long%20I%20want%20to%20be%20off%3A%0AWhen%20I%20want%20to%20start%3A%0AWhere%20I%20want%20to%20go%3A%0AWhat%20I%27m%20most%20worried%20about%3A">Request a Runway Review</a>
+          <a class="ghost-btn" href="mailto:sbwinston@gmail.com">Just have a question?</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>© 2025 The Sabbaticalist. Built for people who care about work and rest.</p>
+    <p>© <span id="year">2026</span> The Sabbaticalist. Built for people who care about work and rest.</p>
+    <p class="fine-print">Planning estimates, not financial, tax or legal advice.</p>
   </footer>
 
   <script>
-    const tonePresets = {
-      adventure: {
-        sub: 'Places that stretch you. Swap routine for range: treks, new skills, and friends you haven’t met yet.',
-      },
-      comfort: {
-        sub: 'Places that restore you. Soft landings, slower mornings, and meals that feel like home.',
-      },
-      clarity: {
-        sub: 'Plans you can trust. Visas sorted, budgets clear, and a pace that lets you think again.',
-      },
-    };
-
-    const toggleButtons = document.querySelectorAll('.tone-toggle');
-    const heroSubheadline = document.getElementById('hero-subheadline');
-
-    const setTone = (mode) => {
-      const tone = tonePresets[mode] || tonePresets.comfort;
-      heroSubheadline.textContent = tone.sub;
-      toggleButtons.forEach((btn) => {
-        const isActive = btn.dataset.mode === mode;
-        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-      });
-    };
-
-    toggleButtons.forEach((btn) =>
-      btn.addEventListener('click', () => {
-        setTone(btn.dataset.mode);
-      })
-    );
-
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Scroll-driven motion + reveals live in one utility for easy tuning.
@@ -1011,11 +1016,28 @@
 
     initScrollEffects();
 
+    // One cost model for the hero preview and the runway calculator.
+    // Rough monthly travel costs (USD) for a 'comfortable' pace; edit here to update both.
+    const baseByRegion = {
+      global: 2200,
+      sea: 1500,
+      latam: 1700,
+      europe: 2600,
+    };
+    const styleMultiplier = {
+      budget: 0.85,
+      comfortable: 1,
+      nice: 1.2,
+    };
+    const defaultHomeCosts = 300;
+
     const savingsSlider = document.getElementById('preview-savings');
     const savingsNumber = document.getElementById('preview-savings-number');
     const inlineSavings = document.getElementById('preview-inline-savings');
     const previewMonths = document.getElementById('preview-months');
-    const monthlyPace = 4500;
+    const monthlyPace = baseByRegion.global * styleMultiplier.comfortable + defaultHomeCosts;
+    const previewPace = document.getElementById('preview-pace');
+    if (previewPace) previewPace.textContent = `$${monthlyPace.toLocaleString('en-US')}`;
 
     const formatCurrency = (value) => Number(value).toLocaleString('en-US', { maximumFractionDigits: 0 });
 
@@ -1038,43 +1060,10 @@
       updateRunwayPreview(event.target.value);
     });
 
-    setTone('comfort');
     updateRunwayPreview(savingsSlider?.value || 50000);
-
-    const budgetForm = document.getElementById('budget-form');
-    const budgetResult = document.getElementById('budget-result');
-    budgetForm?.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const flights = parseFloat(document.getElementById('budget-flights').value) || 0;
-      const accom = parseFloat(document.getElementById('budget-accom').value) || 0;
-      const food = parseFloat(document.getElementById('budget-food').value) || 0;
-      const total = flights + accom + food;
-      budgetResult.textContent = `Estimated total: $${total.toFixed(2)}`;
-    });
-
-    const carbonForm = document.getElementById('carbon-form');
-    const carbonResult = document.getElementById('carbon-result');
-    carbonForm?.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const miles = parseFloat(document.getElementById('carbon-miles').value) || 0;
-      const tons = (miles * 0.0002).toFixed(2);
-      carbonResult.textContent = `Estimated CO₂: ${tons} metric tons. Consider offsetting through a verified project.`;
-    });
 
     const runwayForm = document.getElementById('runway-form');
     const runwayResult = document.getElementById('runway-result');
-    const baseByRegion = {
-      global: 2200,
-      sea: 1500,
-      latam: 1700,
-      europe: 2600,
-    };
-    const styleMultiplier = {
-      budget: 0.85,
-      comfortable: 1,
-      nice: 1.2,
-    };
-
     runwayForm?.addEventListener('submit', (event) => {
       event.preventDefault();
 
@@ -1090,9 +1079,11 @@
       const region = document.getElementById('runway-region').value;
       const homeInput = parseFloat(document.getElementById('runway-home').value);
       const homeCosts = Number.isNaN(homeInput) ? 0 : Math.max(homeInput, 0);
+      const healthInput = parseFloat(document.getElementById('runway-health')?.value);
+      const healthCosts = Number.isNaN(healthInput) ? 0 : Math.max(healthInput, 0);
 
       const baseMonthly = (baseByRegion[region] || baseByRegion.global) * (styleMultiplier[style] || 1);
-      const monthlyBurn = baseMonthly + homeCosts - monthlyIncome;
+      const monthlyBurn = baseMonthly + homeCosts + healthCosts - monthlyIncome;
 
       if (monthlyBurn <= 0) {
         runwayResult.textContent = 'Estimated monthly net burn: $0. Your income covers projected costs—your savings last indefinitely at this pace.';
@@ -1100,7 +1091,8 @@
       }
 
       const runwayMonths = savingsInput / monthlyBurn;
-      runwayResult.textContent = `Estimated monthly net burn: $${monthlyBurn.toFixed(0)}. Runway: ${runwayMonths.toFixed(1)} months based on your inputs.`;
+      const healthNote = healthCosts > 0 ? '' : ' Add your health insurance quote for a truer number.';
+      runwayResult.textContent = `Estimated monthly net burn: $${Math.round(monthlyBurn).toLocaleString('en-US')}. Runway: ${runwayMonths.toFixed(1)} months.${healthNote}`;
     });
 
     const itineraryForm = document.getElementById('itinerary-form');
@@ -1319,8 +1311,13 @@
 
     const isWinterMonth = (month) => [12, 1, 2].includes(month);
 
-    const scoreDestination = (destination, preferences, targetMonth, usedNames) => {
+    const scoreDestination = (destination, preferences, targetMonth, usedNames, previous) => {
       let score = 0;
+
+      // Prefer staying in the same region as the previous stop to avoid zig-zag routes.
+      if (previous && previous.region === destination.region) {
+        score += 3;
+      }
 
       const avoidSet = new Set(preferences.avoid || []);
 
@@ -1392,11 +1389,24 @@
       return score;
     };
 
-    const selectDestination = (targetMonth, preferences, usedNames) => {
-      const ranked = itineraryDestinations
+    // "Avoid long flights" and "Avoid expensive regions" are hard filters; fall back to all if nothing is left.
+    const eligibleDestinations = (preferences) => {
+      const avoidSet = new Set(preferences.avoid || []);
+      const filtered = itineraryDestinations.filter((destination) => {
+        if (avoidSet.has('avoid-long-flights') && destination.flightLength === 'long') return false;
+        if (avoidSet.has('avoid-expensive') && destination.budget === 'nice') return false;
+        return true;
+      });
+      return filtered.length ? filtered : itineraryDestinations;
+    };
+
+    const selectDestination = (targetMonth, preferences, usedNames, pool, previous) => {
+      const unused = pool.filter((destination) => !usedNames.has(destination.name));
+      const candidates = unused.length ? unused : pool;
+      const ranked = candidates
         .map((destination) => ({
           destination,
-          score: scoreDestination(destination, preferences, targetMonth, usedNames),
+          score: scoreDestination(destination, preferences, targetMonth, usedNames, previous),
         }))
         .sort((a, b) => {
           if (b.score === a.score) {
@@ -1406,7 +1416,7 @@
         });
 
       const topChoice = ranked[0]?.destination;
-      return topChoice || itineraryDestinations[0];
+      return topChoice || pool[0];
     };
 
     const calculateStops = (length, pace) => {
@@ -1423,27 +1433,35 @@
 
     const buildItinerary = (length, pace, preferences) => {
       const totalMonths = Math.min(Math.max(length, 1), 12);
-      const stops = calculateStops(totalMonths, pace);
-      const monthsPerStop = Math.ceil(totalMonths / stops);
+      const pool = eligibleDestinations(preferences);
+      const stops = Math.min(calculateStops(totalMonths, pace), pool.length);
+      // Spread stops evenly across the months so every chosen stop gets used.
+      const stopIndexForMonth = (month) => Math.min(Math.floor(((month - 1) * stops) / totalMonths), stops - 1);
+      const firstMonthOfStop = (index) => {
+        for (let month = 1; month <= totalMonths; month += 1) {
+          if (stopIndexForMonth(month) === index) return month;
+        }
+        return 1;
+      };
+
       const used = new Set();
       const stopPlans = [];
-
       for (let index = 0; index < stops; index += 1) {
-        const targetMonth = wrapMonth(preferences.startMonth, index * monthsPerStop);
-        const choice = selectDestination(targetMonth, preferences, used);
+        const targetMonth = wrapMonth(preferences.startMonth, firstMonthOfStop(index) - 1);
+        const previous = stopPlans[stopPlans.length - 1];
+        const choice = selectDestination(targetMonth, preferences, used, pool, previous);
         stopPlans.push(choice);
         used.add(choice.name);
       }
 
       const itinerary = [];
       for (let month = 1; month <= totalMonths; month += 1) {
-        const stopIndex = Math.min(Math.floor((month - 1) / monthsPerStop), stopPlans.length - 1);
-        const stop = stopPlans[stopIndex] || stopPlans[0];
+        const stop = stopPlans[stopIndexForMonth(month)] || stopPlans[0];
         const calendarMonth = wrapMonth(preferences.startMonth, month - 1);
         itinerary.push({ month, calendarMonth, stop });
       }
 
-      return { itinerary, stops };
+      return { itinerary, stops: stopPlans.length };
     };
 
     const renderItinerary = (items, summaryLine) => {
@@ -1573,7 +1591,8 @@
 
       const { itinerary, stops } = buildItinerary(tripLength, state.pace, preferences);
       const flights = Math.max(0, stops - 1);
-      const summaryLine = `${stops} stops, ~${flights} flight hops starting in ${monthNames[state.startMonth - 1] || 'Month'}. Use this as a planning starting point and adjust for visas + rhythm.`;
+      const hopText = stops > 1 ? `, ~${flights} ${flights === 1 ? 'flight' : 'flights'} between them` : ' for the whole trip';
+      const summaryLine = `${stops} ${stops === 1 ? 'stop' : 'stops'}${hopText}, starting in ${monthNames[state.startMonth - 1] || 'Month'}. Use this as a planning starting point and adjust for visas + rhythm.`;
 
       latestItineraryText = renderItinerary(itinerary, summaryLine);
 
@@ -1611,6 +1630,20 @@
         }, 1500);
       }
     });
+
+    const yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    // Cloudflare Web Analytics (free, cookie-free). Paste the site token from
+    // dash.cloudflare.com > Analytics & Logs > Web Analytics to turn it on.
+    const CF_ANALYTICS_TOKEN = '';
+    if (CF_ANALYTICS_TOKEN) {
+      const beacon = document.createElement('script');
+      beacon.defer = true;
+      beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      beacon.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_ANALYTICS_TOKEN }));
+      document.body.appendChild(beacon);
+    }
   </script>
 </body>
 </html>

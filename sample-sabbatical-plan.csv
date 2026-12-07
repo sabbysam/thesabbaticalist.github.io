@@ -1,0 +1,16 @@
+# The Sabbaticalist sample 12-month plan. Living costs use the site's calculator averages for a 'comfortable' pace; flight budgets are rough guesses. Replace both with your own quotes. Not financial advice.
+Month #,Calendar month,Base,Calculator region,Est. living cost this month (USD),Flight leg to get here,Leg type,"Flight budget (rough guess, USD)",Why then
+1,June,"Lisbon & Porto, Portugal",Europe,2600,Home -> Lisbon,long-haul,900,Long days and warm weather before the August crowds
+2,July,Tirana & the Albanian Riviera,Europe,2600,Lisbon -> Tirana,regional,150,Adriatic beaches at a fraction of Croatia's prices
+3,August,"Tbilisi & Kazbegi, Georgia",Europe,2600,Tirana -> Tbilisi,regional,150,Mountain air when the Mediterranean is hottest
+4,September,"Rome & the Apennines, Italy",Europe,2600,Tbilisi -> Rome,regional,150,Hiking weather and thinner museum lines
+5,October,"Kyoto & Osaka, Japan",Global mix,2200,Rome -> Osaka,long-haul,900,Mild autumn; book rooms early
+6,November,Hanoi & northern Vietnam,Southeast Asia,1500,Osaka -> Hanoi,regional,150,"Cool, dry treks in the north"
+7,December,"Chiang Mai, Thailand",Southeast Asia,1500,Hanoi -> Chiang Mai,regional,150,Dry season; easy month to slow down and work on something
+8,January,New Zealand (South Island),Global mix,2200,Chiang Mai -> Auckland,long-haul,900,Peak summer hiking; runs pricier than this average
+9,February,"Patagonia, Chile & Argentina",Latin America,1700,Auckland -> Santiago,long-haul,900,Late-summer trail weather and long daylight
+10,March,"Buenos Aires & Mendoza, Argentina",Latin America,1700,Patagonia -> Buenos Aires,domestic,100,Harvest season in wine country
+11,April,"Mexico City & Oaxaca, Mexico",Latin America,1700,Buenos Aires -> Mexico City,long-haul,900,Dry season and short flights home
+12,May,Home: re-entry month,Home,0,Mexico City -> Home,medium,350,"Job search, reconnecting and landing; budget your normal home spend"
+
+,,Totals (travel only),,22900,,,5700,Total: 28600 USD before health insurance and costs at home
