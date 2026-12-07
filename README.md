@@ -11,6 +11,7 @@ It's a static site served by GitHub Pages from the `main` branch. There's no bui
 | `checklist.html` | The free, printable planning checklist (ticks are saved in the visitor's browser) |
 | `sample-sabbatical-plan.csv` | The downloadable sample 12-month plan |
 | `CNAME` | Custom domain for GitHub Pages |
+| `sitemap.xml`, `robots.txt` | Help search engines find every page. Add new guides to the sitemap |
 
 ## Editing the numbers
 
