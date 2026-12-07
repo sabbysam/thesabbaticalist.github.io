@@ -7,9 +7,9 @@ It's a static site served by GitHub Pages from the `main` branch. There's no bui
 | File | What it is |
 | --- | --- |
 | `index.html` | The home page: runway calculator, itinerary generator, toolkit, sample plan, Runway Review offer |
+| `guides/` | Planning guides written to answer what people search for |
 | `checklist.html` | The free, printable planning checklist (ticks are saved in the visitor's browser) |
 | `sample-sabbatical-plan.csv` | The downloadable sample 12-month plan |
-| `img/sam.jpg` | Founder illustration used in the About section |
 | `CNAME` | Custom domain for GitHub Pages |
 
 ## Editing the numbers
