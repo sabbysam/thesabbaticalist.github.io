@@ -608,15 +608,179 @@
       box-shadow: 0 0 10px rgba(47, 42, 36, 0.25);
     }
 
+    .section,
+    .editorial-pause,
+    #contact,
+    #plan {
+      scroll-margin-top: 5.25rem;
+    }
+
+    .section > .badge {
+      margin-bottom: 0.9rem;
+    }
+
+    .section .lede {
+      max-width: 40rem;
+      font-size: 1.08rem;
+    }
+
+    .section .review-note {
+      margin-top: 0.95rem;
+    }
+
+    .playbook-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.8fr);
+      gap: 1.25rem 1.75rem;
+      align-items: start;
+    }
+
+    .playbook-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.7rem;
+      grid-column: 1;
+    }
+
+    .price-card {
+      grid-column: 2;
+    }
+
+    .playbook-list li {
+      position: relative;
+      padding: 0.85rem 1rem 0.85rem 2.45rem;
+      background: var(--card);
+      border: 1px solid rgba(47, 42, 36, 0.08);
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(47, 42, 36, 0.08);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .playbook-list li::before {
+      content: "";
+      position: absolute;
+      left: 1rem;
+      top: 1.2rem;
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    }
+
+    .price-card {
+      background: var(--card);
+      border: 1px solid rgba(47, 42, 36, 0.08);
+      border-radius: 12px;
+      padding: 1.5rem 1.35rem 1.25rem;
+      box-shadow: 0 10px 24px rgba(47, 42, 36, 0.12);
+    }
+
+    .price-card .price {
+      margin: 0 0 0.45rem;
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 4vw, 3rem);
+      line-height: 1;
+      letter-spacing: -0.6px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .price-card .price-note {
+      margin: 0 0 1.1rem;
+    }
+
+    .price-card .primary-btn,
+    #review .primary-btn {
+      max-width: 100%;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.35;
+      justify-content: center;
+    }
+
+    .price-card .primary-btn {
+      width: 100%;
+    }
+
+    .section .upsell {
+      margin: 0.95rem 0 0;
+      font-size: 0.95rem;
+    }
+
+    .section .upsell a,
+    .section .subscribe-fallback a {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .section .upsell a:focus-visible,
+    .section .subscribe-fallback a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .subscribe-embed {
+      max-width: 480px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(47, 42, 36, 0.08);
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(47, 42, 36, 0.12);
+    }
+
+    .subscribe-embed iframe {
+      display: block;
+      width: 100%;
+      height: 320px;
+      border: 0;
+    }
+
+    .section .subscribe-fallback {
+      margin-top: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      .playbook-grid {
+        grid-template-columns: 1fr;
+      }
+      .playbook-list,
+      .price-card {
+        grid-column: 1;
+      }
+      .price-card {
+        order: -1;
+      }
+    }
+
     @media (max-width: 720px) {
       nav {
-        gap: 1rem;
+        gap: 0.65rem 0.75rem;
+        flex-wrap: wrap;
+        padding: 0.75rem 1rem 0.85rem;
       }
       .nav-links {
+        gap: 0.15rem 0.25rem;
         justify-content: flex-start;
+      }
+      .nav-links a {
+        padding: 0.35rem 0.6rem;
+      }
+      .section,
+      .editorial-pause,
+      #contact,
+      #plan {
+        scroll-margin-top: 12.5rem;
       }
       .section-progress {
         display: none;
+      }
+      #review .primary-btn,
+      .price-card .primary-btn {
+        width: 100%;
       }
     }
 
@@ -638,11 +802,12 @@
       <div class="logo"><span>TS</span> The Sabbaticalist</div>
       <div class="nav-links">
         <a href="#toolkit">Toolkit</a>
+        <a href="#playbook">Playbook</a>
         <a href="#calculators">Calculators</a>
+        <a href="#sample">Sample</a>
         <a href="#calendar">Seasons</a>
         <a href="#gear">Gear</a>
-        <a href="#plan">Plan</a>
-        <a href="#contact">Contact</a>
+        <a href="#review">Review</a>
       </div>
     </nav>
   </header>
@@ -685,8 +850,8 @@
       <div class="cards">
         <article class="card reveal">
           <h3>Planning Checklist</h3>
-          <p class="subtle">Visa research, notice periods, health, housing, insurance, and the exact sequencing to keep you sane.</p>
-          <a class="primary-btn" href="https://drive.google.com" target="_blank" rel="noopener">Download checklist</a>
+          <p class="subtle">Visa research, notice periods, health, housing, insurance, and the exact sequencing to keep you sane. The full list is in the playbook.</p>
+          <a class="primary-btn" href="#sample">Get a free sample route</a>
         </article>
         <article class="card reveal">
           <h3>Budget Template</h3>
@@ -698,6 +863,29 @@
           <p class="subtle">Monthly live Q&A sessions with people planning their own breaks.</p>
           <a class="ghost-btn" href="mailto:sbwinston@gmail.com">Say hi</a>
         </article>
+      </div>
+    </section>
+
+    <section class="section reveal" id="playbook">
+      <div class="badge">The 365-Day Sabbatical Playbook</div>
+      <h2 class="scale-shift">Plan your year off with numbers that actually add up.</h2>
+      <p class="lede">The route, budget and prep kit built for my own sabbatical, every leg costed.</p>
+      <div class="playbook-grid">
+        <ul class="playbook-list">
+          <li>Two costed 12-month routes</li>
+          <li>A budget and runway spreadsheet</li>
+          <li>A sequenced pre-departure checklist</li>
+          <li>The month-by-month where-to-go calendar</li>
+          <li>Pacing rules</li>
+          <li>A one-bag packing list</li>
+        </ul>
+        <div class="price-card">
+          <p class="price">$49</p>
+          <p class="price-note">One-time. Instant access. 14-day money-back guarantee.</p>
+          <!-- href is filled from STRIPE_PAYMENT_LINKS.playbook in #payment-links -->
+          <a class="primary-btn" data-stripe-product="playbook" href="#playbook">Get the Playbook — $49</a>
+          <p class="upsell">Already drafting your own year? <a href="#review">Book the 1:1 Sabbatical Plan Review — 60 min, $199</a>.</p>
+        </div>
       </div>
     </section>
 
@@ -827,10 +1015,18 @@
       </div>
     </section>
 
-    <section class="section reveal" id="plan">
-      <h2 class="scale-shift">📊 Explore a real sabbatical plan</h2>
-      <p>Steal the template I use with coaching clients—dates, flights, costs, and a pace that avoids burnout.</p>
-      <a class="primary-btn" href="Final_365-Day_Sabbatical__Max_30_Days_Rule___Flight_Costs_.csv" download>Download the CSV</a>
+    <section class="section reveal" id="sample">
+      <h2 id="plan" class="scale-shift">Get a free sample route</h2>
+      <p>Subscribe and I’ll email one costed stretch from the year-long plan: where it goes, what it costs, and how the pacing works.</p>
+      <div class="subscribe-embed">
+        <iframe
+          src="https://sbwinston.substack.com/embed"
+          title="Subscribe to sam's Substack to get a free sample route"
+          loading="lazy"
+          width="480"
+          height="320"></iframe>
+      </div>
+      <p class="subtle subscribe-fallback">Or subscribe at <a href="https://substack.com/@sbwinston" target="_blank" rel="noopener noreferrer">substack.com/@sbwinston</a>.</p>
     </section>
 
     <section class="section reveal" id="calendar">
@@ -855,44 +1051,73 @@
     <section class="section reveal" id="gear">
       <h2 class="scale-shift">🎒 Travel gear I actually use</h2>
       <p>Curated essentials built for long-term travel. Swap in your own affiliate links when you’re ready.</p>
+      <!--
+        AFFILIATE SWAP
+        These are placeholder Amazon search URLs. No Associates ID is set — do not invent one.
+        When the program is approved, replace each href below (one line per product)
+        with the product URL plus your real tag, for example:
+        https://www.amazon.com/dp/ASIN?tag=YOURTAG-20
+        Then add sponsored to rel. Slots are marked with data-affiliate-slot.
+      -->
       <div class="cards">
         <article class="card reveal">
           <h3>Nomatic Travel Pack</h3>
           <p class="subtle">One-bag setup with compression cubes.</p>
-          <a class="primary-btn" href="https://www.amazon.com/s?k=Nomatic+Travel+Pack" target="_blank" rel="noopener">View on Amazon</a>
+          <a class="primary-btn" data-affiliate-slot="nomatic-travel-pack" data-affiliate-status="placeholder" href="https://www.amazon.com/s?k=Nomatic+Travel+Pack" target="_blank" rel="noopener noreferrer">View on Amazon</a>
         </article>
         <article class="card reveal">
           <h3>Universal adapter</h3>
           <p class="subtle">Two USB-C ports plus surge protection.</p>
-          <a class="primary-btn" href="https://www.amazon.com/s?k=universal+travel+adapter+usb+c" target="_blank" rel="noopener">View on Amazon</a>
+          <a class="primary-btn" data-affiliate-slot="universal-adapter" data-affiliate-status="placeholder" href="https://www.amazon.com/s?k=universal+travel+adapter+usb+c" target="_blank" rel="noopener noreferrer">View on Amazon</a>
         </article>
         <article class="card reveal">
           <h3>Noise cancelling headphones</h3>
           <p class="subtle">To survive overnight buses and open offices.</p>
-          <a class="primary-btn" href="https://www.amazon.com/s?k=noise+cancelling+headphones+travel" target="_blank" rel="noopener">View on Amazon</a>
+          <a class="primary-btn" data-affiliate-slot="noise-cancelling-headphones" data-affiliate-status="placeholder" href="https://www.amazon.com/s?k=noise+cancelling+headphones+travel" target="_blank" rel="noopener noreferrer">View on Amazon</a>
         </article>
         <article class="card reveal">
           <h3>Kindle Paperwhite</h3>
           <p class="subtle">4,000 books, zero extra kilos.</p>
-          <a class="primary-btn" href="https://www.amazon.com/s?k=kindle+paperwhite" target="_blank" rel="noopener">View on Amazon</a>
+          <a class="primary-btn" data-affiliate-slot="kindle-paperwhite" data-affiliate-status="placeholder" href="https://www.amazon.com/s?k=kindle+paperwhite" target="_blank" rel="noopener noreferrer">View on Amazon</a>
         </article>
       </div>
       <p class="subtle" style="margin-top:1rem;">These are placeholder links—replace them with your own once your affiliate program is approved.</p>
     </section>
 
-    <section class="section reveal" id="contact">
-      <h2 class="scale-shift">🧭 Want a sanity check?</h2>
-      <p>Send me your rough plan. I’ll tell you if it’s realistic, where to slow down, and how to keep your savings intact.</p>
-      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
-        <a class="primary-btn" href="mailto:sbwinston@gmail.com">Email sbwinston@gmail.com</a>
-        <span class="pill">24h response for subscribers</span>
-      </div>
+    <section class="section reveal" id="review">
+      <h2 id="contact" class="scale-shift">1:1 Sabbatical Plan Review — 60 min, $199</h2>
+      <p>Bring your route and your numbers. I’ll tell you if the plan is realistic, where to slow down, and what to fix before you give notice.</p>
+      <!-- href is filled from STRIPE_PAYMENT_LINKS.planReview in #payment-links -->
+      <a class="primary-btn" data-stripe-product="planReview" href="#review">Book a 60-min plan review — $199</a>
+      <p class="subtle review-note">One-time payment. After checkout I’ll email you to lock the 60 minutes.</p>
     </section>
   </main>
 
   <footer>
     <p>© 2025 The Sabbaticalist. Built for people who care about work and rest.</p>
   </footer>
+
+  <!--
+    Stripe Payment Links. Replace the two placeholder URLs in this script
+    (one line each). Nothing else on the page hardcodes them.
+    In the Playbook link's Stripe settings, set the after-payment redirect to
+    https://www.thesabbaticalist.com/thanks-playbook.html
+    The plan review can keep Stripe's own confirmation page; there is no scheduler on this site.
+  -->
+  <script id="payment-links">
+    const STRIPE_PAYMENT_LINKS = {
+      playbook: "https://buy.stripe.com/REPLACE_WITH_PLAYBOOK_LINK",
+      planReview: "https://buy.stripe.com/REPLACE_WITH_PLAN_REVIEW_LINK",
+    };
+
+    document.querySelectorAll("[data-stripe-product]").forEach((link) => {
+      const url = STRIPE_PAYMENT_LINKS[link.getAttribute("data-stripe-product")];
+      if (!url) return;
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    });
+  </script>
 
   <script>
     const tonePresets = {
