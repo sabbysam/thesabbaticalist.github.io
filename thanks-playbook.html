@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Unlisted buyer page. Do not add this URL to the homepage nav. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Your playbook — The Sabbaticalist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4efe7;
+      --accent: #e0a35c;
+      --accent-dark: #c9874f;
+      --card: #f7f1e9;
+      --text: #2f2a24;
+      --muted: #6f675d;
+      --serif: "Playfair Display", "Times New Roman", serif;
+      --sans: "Inter", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at 20% 20%, rgba(224, 163, 92, 0.18), transparent 40%),
+                  radial-gradient(circle at 80% 10%, rgba(196, 178, 149, 0.22), transparent 35%),
+                  linear-gradient(135deg, #f7f1e9 0%, #f1e7da 50%, #ede1d3 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    header {
+      backdrop-filter: blur(14px);
+      background: rgba(247, 241, 233, 0.82);
+      border-bottom: 1px solid rgba(47, 42, 36, 0.08);
+    }
+
+    nav {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+      flex-wrap: wrap;
+      padding: 1rem 1.5rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+      font-size: 1rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo span {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #2f2a24;
+      font-weight: 900;
+    }
+
+    .back-link {
+      color: var(--muted);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .back-link:hover,
+    .back-link:focus-visible {
+      color: var(--text);
+      outline: none;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 4rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.55rem 0.9rem;
+      background: rgba(47, 42, 36, 0.08);
+      border-radius: 999px;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: -0.1px;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      margin-bottom: 0.9rem;
+    }
+
+    h1 {
+      margin: 0 0 0.85rem;
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(2.2rem, 4vw, 3.1rem);
+      line-height: 1.12;
+      letter-spacing: -0.6px;
+    }
+
+    .lede,
+    .note {
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+      max-width: 40rem;
+    }
+
+    .kit-list {
+      list-style: none;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .kit-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+      background: var(--card);
+      border: 1px solid rgba(47, 42, 36, 0.08);
+      border-radius: 12px;
+      padding: 1.2rem 1.25rem;
+      box-shadow: 0 10px 24px rgba(47, 42, 36, 0.12);
+    }
+
+    .kit-list h2 {
+      margin: 0 0 0.3rem;
+      font-size: 1.15rem;
+      letter-spacing: -0.3px;
+      font-family: var(--serif);
+      font-weight: 600;
+    }
+
+    .kit-list p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .kit-action {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.35rem;
+    }
+
+    .primary-btn,
+    .pending-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.85rem 1.15rem;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      line-height: 1.3;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #2f2a24;
+      box-shadow: 0 10px 32px rgba(224, 163, 92, 0.25);
+    }
+
+    .primary-btn:hover,
+    .primary-btn:focus-visible {
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .pending-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px dashed rgba(47, 42, 36, 0.28);
+      cursor: default;
+    }
+
+    .kit-status {
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .guarantee {
+      margin: 1.75rem 0 0;
+      color: var(--muted);
+    }
+
+    .note a,
+    .guarantee a {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      padding: 0 1.5rem 3rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 720px) {
+      .kit-list li {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .kit-action {
+        align-items: stretch;
+      }
+
+      .primary-btn,
+      .pending-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Playbook">
+      <a class="logo" href="index.html"><span>TS</span> The Sabbaticalist</a>
+      <a class="back-link" href="index.html">Back to the site</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="badge">The 365-Day Sabbatical Playbook</div>
+    <h1>The playbook is yours.</h1>
+    <p class="lede">Make a copy of each spreadsheet so the numbers are yours to edit. The PDF holds the checklist, the month-by-month calendar, the pacing rules, and the one-bag packing list.</p>
+    <p class="note" id="kit-pending-note">Email <a href="mailto:sbwinston@gmail.com">sbwinston@gmail.com</a> and I’ll send any file that isn’t linked here yet. Save this page — the links stay on it.</p>
+    <ul class="kit-list" id="kit-list"></ul>
+    <p class="guarantee">14-day money-back guarantee. If it isn’t what you needed, email <a href="mailto:sbwinston@gmail.com">sbwinston@gmail.com</a> within 14 days.</p>
+    <noscript>
+      <p class="note">Email sbwinston@gmail.com and I’ll send the playbook files.</p>
+    </noscript>
+  </main>
+
+  <footer>
+    <p>© 2025 The Sabbaticalist. Built for people who care about work and rest.</p>
+  </footer>
+
+  <!--
+    PLAYBOOK KIT LINKS
+    Replace each href below. One line per file.
+    Google Sheets: paste the "Make a copy" URL
+    (https://docs.google.com/spreadsheets/d/FILE_ID/copy).
+    PDF: paste a direct https link to the file.
+    A value that does not start with http stays disabled on the page.
+    Add another object to this array if you split the kit into more files.
+  -->
+  <script id="playbook-kit-links">
+    const PLAYBOOK_KIT = [
+      {
+        title: "Two costed 12-month routes",
+        detail: "Both year-long routes, every leg costed. Make a copy, then edit the numbers.",
+        action: "Make a copy",
+        href: "REPLACE_WITH_ROUTES_SHEET_COPY_URL",
+      },
+      {
+        title: "Budget and runway spreadsheet",
+        detail: "Monthly burn, buffers, and how long the savings actually last.",
+        action: "Make a copy",
+        href: "REPLACE_WITH_BUDGET_SHEET_COPY_URL",
+      },
+      {
+        title: "Playbook PDF",
+        detail: "Sequenced pre-departure checklist, month-by-month where-to-go calendar, pacing rules, and the one-bag packing list.",
+        action: "Download PDF",
+        href: "REPLACE_WITH_PLAYBOOK_PDF_URL",
+      },
+    ];
+
+    const kitList = document.getElementById("kit-list");
+    const pendingNote = document.getElementById("kit-pending-note");
+    let pendingCount = 0;
+
+    PLAYBOOK_KIT.forEach((item) => {
+      const li = document.createElement("li");
+      const copy = document.createElement("div");
+      const heading = document.createElement("h2");
+      const detail = document.createElement("p");
+      heading.textContent = item.title;
+      detail.textContent = item.detail;
+      copy.append(heading, detail);
+
+      const actionWrap = document.createElement("div");
+      actionWrap.className = "kit-action";
+      const ready = typeof item.href === "string" && /^https?:\/\//.test(item.href);
+
+      if (ready) {
+        const link = document.createElement("a");
+        link.className = "primary-btn";
+        link.href = item.href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = item.action;
+        actionWrap.append(link);
+      } else {
+        pendingCount += 1;
+        const pending = document.createElement("span");
+        pending.className = "pending-btn";
+        pending.textContent = item.action;
+        const status = document.createElement("span");
+        status.className = "kit-status";
+        status.textContent = "Available by email for now";
+        actionWrap.append(pending, status);
+      }
+
+      li.append(copy, actionWrap);
+      kitList.append(li);
+    });
+
+    if (pendingCount === 0 && pendingNote) {
+      pendingNote.hidden = true;
+    }
+  </script>
+</body>
+</html>
